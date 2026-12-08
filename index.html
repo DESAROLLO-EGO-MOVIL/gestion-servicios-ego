@@ -57,9 +57,11 @@
 
         .grid-fila1 { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 10px; width: 100%; margin: 0 auto 10px auto; }
         .grid-fila2 { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 10px; width: 100%; margin: 0 auto 15px auto; }
-        .foto-card { border: 1px solid black; padding: 3px; text-align: center; background-color: #fafafa; box-sizing: border-box; width: 100%; }
+        .foto-card { border: 1px solid black; padding: 3px; text-align: center; background-color: #fafafa; box-sizing: border-box; width: 100%; display: flex; flex-direction: column; }
         .foto-header-title { font-size: 8px; font-weight: bold; text-transform: uppercase; border-bottom: 1px solid black; margin-bottom: 4px; padding-bottom: 1px; background-color: #f3f4f6; white-space: nowrap; }
-        .foto-img-element { width: 100%; display: block; object-fit: contain; object-position: center; background: #ffffff; }
+        .foto-img-element { width: 100%; display: block; object-fit: cover; object-position: center; background: #ffffff; }
+        .grid-fila1 .foto-img-element { height: 215px; }
+        .grid-fila2 .foto-img-element { height: 175px; }
         .ratio-v   { aspect-ratio: 8 / 9; }
         .ratio-h   { aspect-ratio: 3 / 2; }
         .ratio-lic { aspect-ratio: 4 / 3; }
@@ -67,6 +69,7 @@
         .licencia-salida-wrap { width: 62%; margin: 10px auto 15px auto; }
         .licencia-salida-wrap .foto-card { border: 2px solid #1a73e8; background-color: #f5f9ff; }
         .licencia-salida-wrap .foto-header-title { background-color: #1a73e8; color: #fff; font-size: 9px; padding: 3px 1px; border-bottom: none; }
+        .licencia-salida-wrap .foto-img-element { object-fit: contain; }
 
         .hidden-hoja { display: none !important; }
     </style>
