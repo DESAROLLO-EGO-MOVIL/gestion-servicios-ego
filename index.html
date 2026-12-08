@@ -56,7 +56,7 @@
         .fr-firma-box { width: 45%; }
 
         .grid-fila1 { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 10px; width: 100%; margin: 0 auto 10px auto; }
-        .grid-fila2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin: 0 auto 15px auto; }
+        .grid-fila2 { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 10px; width: 100%; margin: 0 auto 15px auto; }
         .foto-card { border: 1px solid black; padding: 3px; text-align: center; background-color: #fafafa; box-sizing: border-box; width: 100%; }
         .foto-header-title { font-size: 8px; font-weight: bold; text-transform: uppercase; border-bottom: 1px solid black; margin-bottom: 4px; padding-bottom: 1px; background-color: #f3f4f6; white-space: nowrap; }
         .foto-img-element { width: 100%; display: block; object-fit: contain; object-position: center; background: #ffffff; }
@@ -290,6 +290,7 @@
             </div>
             <div class="grid-fila2" id="fr-grid-fila2">
                 <div class="foto-card"><div class="foto-header-title">3. LATERAL DERECHO</div><img id="img-right" src="" class="foto-img-element ratio-h" onerror="this.src='https://placehold.co/400x267?text=Sin+Foto+Der'"></div>
+                <div class="foto-card"><div class="foto-header-title">6. ODÓMETRO</div><img id="img-odo" src="" class="foto-img-element ratio-lic" onerror="this.src='https://placehold.co/400x300?text=Sin+Foto+Odometro'"></div>
                 <div class="foto-card"><div class="foto-header-title">4. LATERAL IZQUIERDO</div><img id="img-left" src="" class="foto-img-element ratio-h" onerror="this.src='https://placehold.co/400x267?text=Sin+Foto+Izq'"></div>
             </div>
 
@@ -342,6 +343,7 @@
         window.urlFotoDerecha = params.get('f_derecha') || "";
         window.urlFotoIzquierda = params.get('f_izquierda') || "";
         window.urlFotoLicencia = params.get('f_licencia') || "";
+        window.urlFotoOdo = params.get('f_odo') || "";
         window.obsEsteticas = params.get('obsest') || "";
         window.filaExcelOrigen = params.get('fila');
         window.hojaExcelOrigen = params.get('hoja');
@@ -664,6 +666,7 @@
             if(window.urlFotoDerecha) document.getElementById('img-right').src = window.urlFotoDerecha;
             if(window.urlFotoIzquierda) document.getElementById('img-left').src = window.urlFotoIzquierda;
             if(window.urlFotoLicencia) document.getElementById('img-licencia').src = window.urlFotoLicencia;
+            if(window.urlFotoOdo) document.getElementById('img-odo').src = window.urlFotoOdo;
 
             const cajaObs = document.getElementById('fr-caja-obs-recepcion');
             if (cajaObs) {
@@ -695,7 +698,7 @@
                 guardarEnFirebase({ 
                     fecha: fechaString, economico: economico, vin: vin, base: base, kilometraje: kilometraje, folio: folioCita,
                     mecanico: mecanico, comentarios: textoComentarios, obsEsteticas: window.obsEsteticas, servicios: serviciosMarcados, grupo: grupoSeleccionado,
-                    fotos: { frontal: window.urlFotoFrontal, trasera: window.urlFotoTrasera, derecha: window.urlFotoDerecha, izquierda: window.urlFotoIzquierda, licencia: window.urlFotoLicencia }
+                    fotos: { frontal: window.urlFotoFrontal, trasera: window.urlFotoTrasera, derecha: window.urlFotoDerecha, izquierda: window.urlFotoIzquierda, licencia: window.urlFotoLicencia, odo: window.urlFotoOdo }
                 });
             }
 
@@ -789,6 +792,7 @@
                     window.urlFotoDerecha = (datos.fotos && datos.fotos.derecha) ? datos.fotos.derecha : '';
                     window.urlFotoIzquierda = (datos.fotos && datos.fotos.izquierda) ? datos.fotos.izquierda : '';
                     window.urlFotoLicencia = (datos.fotos && datos.fotos.licencia) ? datos.fotos.licencia : '';
+                    window.urlFotoOdo = (datos.fotos && datos.fotos.odo) ? datos.fotos.odo : '';
                     window.obsEsteticas = datos.obsEsteticas || '';
 
                     cargarCheckboxes();
