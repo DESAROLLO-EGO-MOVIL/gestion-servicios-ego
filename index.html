@@ -267,21 +267,17 @@
 
             <div class="fr-title" id="fr-titulo-hoja">FORMATO RECEPCION.</div>
 
-            <div class="fr-row">
-                <span class="fr-label">NUM. ECONÓMICO:</span> 
-                <span class="fr-line-fixed" style="width: 85px;" id="fr-eco"></span>
-                <span class="fr-label" style="margin-left: 15px;">RUTA / BASE:</span> 
-                <span class="fr-line-fixed" style="width: 130px;" id="fr-base"></span>
-                <span class="fr-label" style="margin-left: 15px;">FOLIO CITA:</span> 
-                <span class="fr-line-fixed" style="width: 120px;" id="fr-folio"></span>
+            <!-- FILA 1 DE METADATOS (IGUAL A HOJA DE SERVICIO) -->
+            <div class="info-row">
+                <div class="info-field"><span>ECONOMICO.</span> <span class="info-line" id="fr-eco" style="width: 80px;"></span></div>
+                <div class="info-field"><span>BASE/RUTA.</span> <span class="info-line" id="fr-base" style="width: 180px;"></span></div>
+                <div class="info-field"><span>FOLIO CITA.</span> <span class="info-line" id="fr-folio" style="width: 130px;"></span></div>
             </div>
-
-            <!-- FILA 2 DE RECEPCIÓN CON KILÓMETROS Y VIN -->
-            <div class="fr-row">
-                <span class="fr-label">KILOMETROS ENTRADA.</span> 
-                <span class="fr-line-fixed" style="width: 120px;" id="fr-km-recepcion"></span>
-                <span class="fr-label" style="margin-left: 20px;">VIN / NO. SERIE:</span> 
-                <span class="fr-line-fixed" style="width: 195px;" id="fr-vin"></span>
+            <!-- FILA 2 DE METADATOS (IGUAL A HOJA DE SERVICIO) -->
+            <div class="info-row" style="margin-bottom: 9px;">
+                <div class="info-field"><span id="fr-label-km">KILOMETRAJE.</span> <span class="info-line" id="fr-km-recepcion" style="width: 85px;"></span></div>
+                <div class="info-field"><span>VIN (SERIE).</span> <span class="info-line" id="fr-vin" style="width: 175px;"></span></div>
+                <div class="info-field"><span>FECHA.</span> <span class="info-line" id="fr-fecha" style="width: 85px;"></span></div>
             </div>
 
             <div class="fr-label" id="fr-label-carroceria" style="margin-top: 20px; margin-bottom: 10px;">ESTATUS CARROCERÍA (EVIDENCIAS FOTOGRÁFICAS)</div>
@@ -380,6 +376,9 @@
             
             const pF = document.getElementById('print-fecha');
             if (pF) pF.innerText = fechaFormateada;
+
+            const frF = document.getElementById('fr-fecha');
+            if (frF) frF.innerText = fechaFormateada;
 
             document.querySelectorAll('.firma-fecha-texto').forEach(el => {
                 el.innerText = fechaFormateada;
@@ -599,16 +598,19 @@
                 tbodyPrint.appendChild(tr);
             });
 
-            // Datos del Formato de Recepción
+            // Datos del Formato de Recepción / Salida
             document.getElementById('fr-eco').innerText = economico;
             document.getElementById('fr-vin').innerText = vin;
             document.getElementById('fr-base').innerText = base;
             document.getElementById('fr-folio').innerText = folioCita;
             document.getElementById('fr-km-recepcion').innerText = kilometraje ? new Intl.NumberFormat('es-MX').format(kilometraje) : "";
+            document.getElementById('fr-fecha').innerText = fechaString;
 
             const esSalida = (window.movimientoTipo === "SALIDA");
 
             document.getElementById('fr-titulo-hoja').innerText = esSalida ? "FORMATO ENTREGA (SALIDA)." : "FORMATO RECEPCION.";
+            const lblKm = document.getElementById('fr-label-km');
+            if (lblKm) lblKm.innerText = "KILOMETRAJE.";
 
             if (esSalida) {
                 document.getElementById('fr-label-carroceria').classList.add('hidden-hoja');
